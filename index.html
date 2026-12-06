@@ -1084,6 +1084,436 @@
         .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl button[type="submit"]:hover {
             background-image: linear-gradient(135deg, #F97316 0%, #C2410C 48%, #7C2D12 100%) !important;
         }
+        /* =====================================================================
+           প্রিমিয়াম মিন্ট-আইভরি থিম পুনরুদ্ধার — ব্যবহারকারীর চাওয়া অনুযায়ী
+           ওশান টিলের আগের থিমটাই ফিরিয়ে দেওয়া হলো: ব্যাকগ্রাউন্ড #edf3ee,
+           গভীর এমারাল্ড→গভীর টিল গ্রেডিয়েন্ট, সাদা কার্ডে শ্যাম্পেন-গোল্ড
+           কিনারা ও উষ্ণ গভীর ছায়া, মেম্বার কার্ডে হালকা সবুজাভ গ্রেডিয়েন্ট
+           শাইন, ব্যালেন্স কার্ড গভীর রঙে সোনালি রিংসহ, লগইন স্ক্রিন গভীর
+           এমারাল্ড। পুরো অ্যাপে — মেইন অ্যাডমিন, সাব-অ্যাডমিন, মেম্বার —
+           একই থিম। ওশান টিল ও ডার্ক অরেঞ্জ লেয়ারের প্রতিটি রঙ এই শেষ
+           লেয়ারে মিন্ট-আইভরি মানে ফিরিয়ে দেওয়া হয়েছে, তাই ওই দুই থিমের
+           কোনো রঙ আর কোথাও থাকবে না। শুধু মেম্বার কার্ডের ডানদিকের ৩টি
+           বাটন (সিরিয়াল, এডিট, জমা) আর মিল কার্ডের সিরিয়াল/জমা ব্যাজের
+           লাল→কমলা→হলুদ মিশ্র গ্রেডিয়েন্ট আগের মতোই রাখা হয়েছে।
+           লেআউট, আকার, হিসাবের নিয়ম বা কোনো ফিচার বদলায়নি — শুধু রঙ।
+           ===================================================================== */
+        :root { color-scheme: light; }
+        /* — পেজ ব্যাকগ্রাউন্ড: নরম মিন্ট-আইভরি #edf3ee + এমারাল্ড/শ্যাম্পেন আভা — */
+        body.bg-stone-100 { background-color: #edf3ee; }
+        body {
+            background-color: #edf3ee;
+            background-image:
+                radial-gradient(1100px 520px at 88% -10%, rgba(217, 178, 60, 0.13), rgba(217, 178, 60, 0) 60%),
+                radial-gradient(900px 500px at -12% 0%, rgba(4, 120, 87, 0.13), rgba(4, 120, 87, 0) 55%);
+        }
+        ::selection { background: #ecd88f; color: #022c22; }
+        .selection\:bg-gold-200 ::selection { background: #ecd88f; color: #022c22; }
+        /* — কার্ড ও সাদা সারফেস → আবার সাদা — */
+        .bg-white { background-color: #ffffff; }
+        .bg-white\/90 { background-color: rgba(255, 255, 255, 0.9); }
+        .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+        button.bg-white { background-color: #ffffff; }
+        /* — সাদা কার্ড: শ্যাম্পেন-গোল্ড কিনারা + উষ্ণ গভীর ছায়া — */
+        #app .bg-white.rounded-3xl {
+            border-color: rgba(201, 162, 39, 0.30);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 20px 40px -18px rgba(4, 47, 36, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        #app .bg-white.rounded-3xl.shadow-2xl {
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+        }
+        /* — হালকা স্লেট সারফেস → আগের হালকা শেড — */
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-50\/50 { background-color: rgba(248, 250, 252, 0.5); }
+        .bg-slate-50\/60 { background-color: rgba(248, 250, 252, 0.6); }
+        .bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
+        .bg-slate-50\/80 { background-color: rgba(248, 250, 252, 0.8); }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-slate-200 { background-color: #e2e8f0; }
+        .bg-slate-300 { background-color: #cbd5e1; }
+        .bg-slate-600 { background-color: #475569; }
+        .bg-slate-700 { background-color: #334155; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-900 {
+            background-color: #0f172a;
+            background-image: linear-gradient(135deg, #2c3e57 0%, #0f172a 55%, #060b16 100%);
+        }
+        .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+        .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+        .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-image: linear-gradient(135deg, #3b4f6b 0%, #1e293b 58%, #111c2e 100%); }
+        .bg-stone-200 { background-color: #e7e5e4; }
+        /* — ব্র্যান্ড সলিড ব্যাকগ্রাউন্ড: এমারাল্ড/টিল স্কেল + গভীর গ্রেডিয়েন্ট — */
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-50\/30 { background-color: rgba(236, 253, 245, 0.3); }
+        .bg-emerald-50\/40 { background-color: rgba(236, 253, 245, 0.4); }
+        .bg-emerald-50\/60 { background-color: rgba(236, 253, 245, 0.6); }
+        .bg-emerald-50\/70 { background-color: rgba(236, 253, 245, 0.7); }
+        .bg-emerald-50\/80 { background-color: rgba(236, 253, 245, 0.8); }
+        .bg-emerald-100 { background-color: #d1fae5; }
+        .bg-emerald-400 { background-color: #34d399; }
+        .bg-emerald-500 { background-color: #10b981; }
+        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+        .bg-emerald-600 { background-color: #059669; background-image: linear-gradient(135deg, #34d399 0%, #059669 42%, #065f46 78%, #04382b 100%); }
+        .bg-emerald-700 { background-color: #047857; }
+        .bg-emerald-800 { background-color: #065f46; }
+        .bg-emerald-900 { background-color: #064e3b; }
+        .hover\:bg-emerald-400:hover { background-color: #34d399; }
+        .hover\:bg-emerald-700:hover { background-image: linear-gradient(135deg, #10b981 0%, #047857 45%, #064e3b 80%, #032e22 100%); }
+        .hover\:bg-emerald-50:hover { background-color: #ecfdf5; }
+        .hover\:bg-emerald-100:hover { background-color: #d1fae5; }
+        .bg-teal-50 { background-color: #f0fdfa; }
+        .bg-teal-100 { background-color: #ccfbf1; }
+        .bg-teal-500 { background-color: #14b8a6; }
+        .bg-teal-600 { background-color: #0d9488; background-image: linear-gradient(135deg, #2dd4bf 0%, #0d9488 48%, #115e59 82%, #083f3a 100%); }
+        .bg-teal-700 { background-color: #0f766e; }
+        .bg-teal-800 { background-color: #115e59; }
+        .bg-teal-900 { background-color: #134e4a; }
+        .bg-teal-950 { background-color: #042f2e; }
+        .hover\:bg-teal-700:hover { background-image: linear-gradient(135deg, #14b8a6 0%, #0f766e 48%, #134e4a 82%, #062f2c 100%); }
+        /* — হালকা টিন্ট চিপ/ব্যানার → আগের হালকা শেড (সেমান্টিক হিউ একই) — */
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-50\/30 { background-color: rgba(255, 241, 242, 0.3); }
+        .bg-rose-50\/40 { background-color: rgba(255, 241, 242, 0.4); }
+        .bg-rose-50\/50 { background-color: rgba(255, 241, 242, 0.5); }
+        .bg-rose-50\/70 { background-color: rgba(255, 241, 242, 0.7); }
+        .bg-rose-100 { background-color: #ffe4e6; }
+        .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
+        .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+        .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-50\/40 { background-color: rgba(255, 251, 235, 0.4); }
+        .bg-amber-50\/50 { background-color: rgba(255, 251, 235, 0.5); }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-400\/50 { background-color: rgba(251, 191, 36, 0.5); }
+        .bg-violet-50 { background-color: #f5f3ff; }
+        .bg-violet-50\/40 { background-color: rgba(245, 243, 255, 0.4); }
+        .bg-violet-50\/50 { background-color: rgba(245, 243, 255, 0.5); }
+        .bg-violet-50\/60 { background-color: rgba(245, 243, 255, 0.6); }
+        .bg-violet-50\/70 { background-color: rgba(245, 243, 255, 0.7); }
+        .bg-violet-100 { background-color: #ede9fe; }
+        .hover\:bg-violet-100:hover { background-color: #ede9fe; }
+        .bg-indigo-50 { background-color: #eef2ff; }
+        .bg-indigo-50\/50 { background-color: rgba(238, 242, 255, 0.5); }
+        .bg-indigo-100 { background-color: #e0e7ff; }
+        .hover\:bg-indigo-100:hover { background-color: #e0e7ff; }
+        .bg-orange-50 { background-color: #fff7ed; }
+        .bg-orange-50\/40 { background-color: rgba(255, 247, 237, 0.4); }
+        .bg-orange-100 { background-color: #ffedd5; }
+        .bg-orange-400\/40 { background-color: rgba(251, 146, 60, 0.4); }
+        /* — মূল টেক্সট রঙ: স্লেট স্কেল আগের মতো — */
+        .text-slate-950 { color: #020617; }
+        .text-slate-900 { color: #0f172a; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-400 { color: #94a3b8; }
+        .hover\:text-slate-700:hover { color: #334155; }
+        .hover\:text-slate-900:hover { color: #0f172a; }
+        /* — ব্র্যান্ড টেক্সট → এমারাল্ড/টিল স্কেল — */
+        .text-emerald-50 { color: #ecfdf5; }
+        .text-emerald-50\/90 { color: rgba(236, 253, 245, 0.9); }
+        .text-emerald-100 { color: #d1fae5; }
+        .text-emerald-100\/75 { color: rgba(209, 250, 229, 0.75); }
+        .text-emerald-100\/80 { color: rgba(209, 250, 229, 0.8); }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-emerald-400 { color: #34d399; }
+        .text-emerald-500 { color: #10b981; }
+        .text-emerald-600 { color: #059669; }
+        .text-emerald-700 { color: #047857; }
+        .text-emerald-800 { color: #065f46; }
+        .text-emerald-800\/80 { color: rgba(6, 95, 70, 0.8); }
+        .text-emerald-900 { color: #064e3b; }
+        .text-emerald-950 { color: #022c22; }
+        .hover\:text-emerald-600:hover { color: #059669; }
+        .hover\:text-emerald-700:hover { color: #047857; }
+        .hover\:text-emerald-800:hover { color: #065f46; }
+        .text-teal-500 { color: #14b8a6; }
+        .text-teal-600 { color: #0d9488; }
+        .text-teal-700 { color: #0f766e; }
+        .text-teal-800 { color: #115e59; }
+        .text-teal-900 { color: #134e4a; }
+        .text-teal-900\/80 { color: rgba(19, 78, 74, 0.8); }
+        /* — সেমান্টিক টেক্সট → আগের শেড — */
+        .text-rose-300 { color: #fda4af; }
+        .text-rose-400 { color: #fb7185; }
+        .text-rose-500 { color: #f43f5e; }
+        .text-rose-600 { color: #e11d48; }
+        .text-rose-700 { color: #be123c; }
+        .text-rose-800 { color: #9f1239; }
+        .text-rose-900 { color: #881337; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-amber-600 { color: #d97706; }
+        .text-amber-700 { color: #b45309; }
+        .text-amber-800 { color: #92400e; }
+        .text-amber-900 { color: #78350f; }
+        .text-amber-950 { color: #451a03; }
+        .text-violet-600 { color: #7c3aed; }
+        .text-violet-700 { color: #6d28d9; }
+        .text-violet-800 { color: #5b21b6; }
+        .text-violet-900 { color: #4c1d95; }
+        .text-indigo-600 { color: #4f46e5; }
+        .text-indigo-700 { color: #4338ca; }
+        .text-orange-600 { color: #ea580c; }
+        .text-orange-700 { color: #c2410c; }
+        .text-orange-800 { color: #9a3412; }
+        .text-orange-900 { color: #7c2d12; }
+        /* — বর্ডার: স্লেট/ব্র্যান্ড/সেমান্টিক আগের স্কেলে — */
+        .border-slate-100 { border-color: #f1f5f9; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-200\/60 { border-color: rgba(226, 232, 240, 0.6); }
+        .border-slate-200\/70 { border-color: rgba(226, 232, 240, 0.7); }
+        .border-slate-200\/80 { border-color: rgba(226, 232, 240, 0.8); }
+        .border-slate-200\/90 { border-color: rgba(226, 232, 240, 0.9); }
+        .border-slate-300 { border-color: #cbd5e1; }
+        .border-slate-700 { border-color: #334155; }
+        .border-emerald-100 { border-color: #d1fae5; }
+        .border-emerald-200 { border-color: #a7f3d0; }
+        .border-emerald-200\/80 { border-color: rgba(167, 243, 208, 0.8); }
+        .border-emerald-300 { border-color: #6ee7b7; }
+        .border-emerald-500 { border-color: #10b981; }
+        .border-emerald-600 { border-color: #059669; }
+        .border-emerald-700 { border-color: #047857; }
+        .border-t-emerald-600 { border-top-color: #059669; }
+        .hover\:border-emerald-500:hover { border-color: #10b981; }
+        .border-teal-200 { border-color: #99f6e4; }
+        .border-teal-300 { border-color: #5eead4; }
+        .border-teal-500 { border-color: #14b8a6; }
+        .border-teal-600 { border-color: #0d9488; }
+        .border-rose-100 { border-color: #ffe4e6; }
+        .border-rose-200 { border-color: #fecdd3; }
+        .border-rose-200\/70 { border-color: rgba(254, 205, 211, 0.7); }
+        .border-rose-200\/80 { border-color: rgba(254, 205, 211, 0.8); }
+        .border-rose-500 { border-color: #f43f5e; }
+        .border-amber-100 { border-color: #fef3c7; }
+        .border-amber-200 { border-color: #fde68a; }
+        .border-amber-200\/80 { border-color: rgba(253, 230, 138, 0.8); }
+        .border-amber-200\/90 { border-color: rgba(253, 230, 138, 0.9); }
+        .border-amber-300 { border-color: #fcd34d; }
+        .border-amber-400 { border-color: #fbbf24; }
+        .border-amber-500 { border-color: #f59e0b; }
+        .border-violet-100 { border-color: #ede9fe; }
+        .border-violet-200 { border-color: #ddd6fe; }
+        .border-violet-300 { border-color: #c4b5fd; }
+        .border-violet-500 { border-color: #8b5cf6; }
+        .border-orange-200 { border-color: #fed7aa; }
+        .border-orange-500 { border-color: #f97316; }
+        .border-indigo-200 { border-color: #c7d2fe; }
+        .border-indigo-500 { border-color: #6366f1; }
+        /* — গোল্ড অ্যাকসেন্ট → শ্যাম্পেন-গোল্ড স্কেল — */
+        .bg-gold-200 { background-color: #ecd88f; }
+        .bg-gold-400 { background-color: #d9b23c; }
+        .text-gold-200 { color: #ecd88f; }
+        .border-gold-200 { border-color: #ecd88f; }
+        .border-gold-300 { border-color: #e3c565; }
+        .border-gold-300\/50 { border-color: rgba(227, 197, 101, 0.5); }
+        .ring-gold-200\/50 { --tw-ring-color: rgba(236, 216, 143, 0.5); }
+        .ring-gold-300\/60 { --tw-ring-color: rgba(227, 197, 101, 0.6); }
+        /* — ফোকাস/রিং → এমারাল্ড — */
+        .focus\:border-emerald-500:focus { border-color: #10b981; }
+        .focus\:border-teal-500:focus { border-color: #14b8a6; }
+        .focus\:border-teal-600:focus { border-color: #0d9488; }
+        .focus\:ring-emerald-100:focus { --tw-ring-color: #d1fae5; }
+        .ring-emerald-100 { --tw-ring-color: #d1fae5; }
+        .ring-emerald-500 { --tw-ring-color: #10b981; }
+        .ring-emerald-700 { --tw-ring-color: #047857; }
+        .ring-emerald-700\/50 { --tw-ring-color: rgba(4, 120, 87, 0.5); }
+        /* — ব্র্যান্ড শ্যাডো → এমারাল্ড আভা — */
+        .shadow-emerald-600\/20 { --tw-shadow-color: rgba(5, 150, 105, 0.2); }
+        .shadow-emerald-600\/30 { --tw-shadow-color: rgba(5, 150, 105, 0.3); }
+        .shadow-emerald-600\/40 { --tw-shadow-color: rgba(5, 150, 105, 0.4); }
+        .shadow-emerald-900\/40 { --tw-shadow-color: rgba(6, 78, 59, 0.4); }
+        /* — গ্রেডিয়েন্ট স্টপ (লোগো টাইল, অ্যাভাটার, অ্যাপ্রুভ ব্যানার, ব্যালেন্স কার্ড) → গভীর এমারাল্ড/টিল — */
+        .from-emerald-400 { --tw-gradient-from: #34d399 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(52 211 153 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-emerald-500 { --tw-gradient-from: #10b981 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(16 185 129 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-emerald-600 { --tw-gradient-from: #059669 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(5 150 105 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-emerald-700 { --tw-gradient-from: #047857 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(4 120 87 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-emerald-800 { --tw-gradient-from: #065f46 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(6 95 70 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-emerald-900 { --tw-gradient-from: #064e3b var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(6 78 59 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-emerald-950 { --tw-gradient-from: #022c22 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(2 44 34 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-teal-400 { --tw-gradient-from: #2dd4bf var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(45 212 191 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-teal-500 { --tw-gradient-from: #14b8a6 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(20 184 166 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-teal-600 { --tw-gradient-from: #0d9488 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(13 148 136 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-teal-700 { --tw-gradient-from: #0f766e var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(15 118 110 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-teal-800 { --tw-gradient-from: #115e59 var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(17 94 89 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-teal-900 { --tw-gradient-from: #134e4a var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(19 78 74 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .from-teal-950 { --tw-gradient-from: #042f2e var(--tw-gradient-via-position) !important; --tw-gradient-to: rgb(4 47 46 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-via-stops) !important; }
+        .via-emerald-500 { --tw-gradient-to: rgb(16 185 129 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #10b981 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-emerald-600 { --tw-gradient-to: rgb(5 150 105 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #059669 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-emerald-700 { --tw-gradient-to: rgb(4 120 87 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #047857 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-emerald-800 { --tw-gradient-to: rgb(6 95 70 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #065f46 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-emerald-900 { --tw-gradient-to: rgb(6 78 59 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #064e3b var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-teal-500 { --tw-gradient-to: rgb(20 184 166 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #14b8a6 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-teal-600 { --tw-gradient-to: rgb(13 148 136 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #0d9488 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-teal-700 { --tw-gradient-to: rgb(15 118 110 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #0f766e var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-teal-800 { --tw-gradient-to: rgb(17 94 89 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #115e59 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .via-teal-900 { --tw-gradient-to: rgb(19 78 74 / 0) var(--tw-gradient-via-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #134e4a var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+        .to-emerald-500 { --tw-gradient-to: #10b981 var(--tw-gradient-end-position) !important; }
+        .to-emerald-600 { --tw-gradient-to: #059669 var(--tw-gradient-end-position) !important; }
+        .to-emerald-700 { --tw-gradient-to: #047857 var(--tw-gradient-end-position) !important; }
+        .to-emerald-800 { --tw-gradient-to: #065f46 var(--tw-gradient-end-position) !important; }
+        .to-emerald-900 { --tw-gradient-to: #064e3b var(--tw-gradient-end-position) !important; }
+        .to-emerald-950 { --tw-gradient-to: #022c22 var(--tw-gradient-end-position) !important; }
+        .to-teal-500 { --tw-gradient-to: #14b8a6 var(--tw-gradient-end-position) !important; }
+        .to-teal-600 { --tw-gradient-to: #0d9488 var(--tw-gradient-end-position) !important; }
+        .to-teal-700 { --tw-gradient-to: #0f766e var(--tw-gradient-end-position) !important; }
+        .to-teal-800 { --tw-gradient-to: #115e59 var(--tw-gradient-end-position) !important; }
+        .to-teal-900 { --tw-gradient-to: #134e4a var(--tw-gradient-end-position) !important; }
+        .to-teal-950 { --tw-gradient-to: #042f2e var(--tw-gradient-end-position) !important; }
+        /* — মেম্বার কার্ডের সিরিয়াল/এডিট/জমা ও মিল কার্ডের সিরিয়াল/জমা ব্যাজ:
+           লাল→কমলা→হলুদ মিশ্র গ্রেডিয়েন্ট আগের মতোই — */
+        .from-red-600.via-orange-500.to-amber-500 {
+            --tw-gradient-from: #dc2626 var(--tw-gradient-via-position);
+            --tw-gradient-stops: var(--tw-gradient-from), #f97316 var(--tw-gradient-via-position), var(--tw-gradient-to);
+            --tw-gradient-to: #f59e0b var(--tw-gradient-end-position);
+            --tw-shadow-color: rgb(249 115 22 / 0.4);
+        }
+        .from-red-600.via-orange-500.to-amber-500:hover {
+            --tw-gradient-from: #b91c1c var(--tw-gradient-via-position);
+            --tw-gradient-stops: var(--tw-gradient-from), #ea580c var(--tw-gradient-via-position), var(--tw-gradient-to);
+            --tw-gradient-to: #d97706 var(--tw-gradient-end-position);
+        }
+        /* — হেডার: সোনালি হেয়ারলাইন + এমারাল্ড ছায়া — */
+        header.sticky {
+            box-shadow: 0 1px 0 rgba(201, 162, 39, 0.35), 0 14px 30px -18px rgba(6, 78, 59, 0.35);
+        }
+        /* — মোবাইল বটম নেভিগেশনের ছায়া → এমারাল্ড — */
+        #app nav.fixed.bottom-0 { box-shadow: 0 -10px 28px -16px rgba(6, 78, 59, 0.28); }
+        /* — মেম্বার কার্ড: হালকা সবুজাভ গ্রেডিয়েন্ট শাইন + নরম গভীর ছায়া — */
+        #app .member-card {
+            background-color: #ffffff;
+            background-image: linear-gradient(180deg, #ffffff 0%, #f2f9f3 100%);
+            box-shadow: 0 10px 22px -14px rgba(6, 78, 59, 0.30);
+        }
+        #app .member-card:hover {
+            background-image: linear-gradient(180deg, #ffffff 0%, #e9f7ec 100%);
+        }
+        /* — লগইন/লোডিং স্ক্রিন: গভীর এমারাল্ড + সোনালি আভা — */
+        .auth-premium-bg {
+            background-color: #03211a;
+            background-image:
+                radial-gradient(720px 360px at 88% -6%, rgba(217, 178, 60, 0.36), rgba(217, 178, 60, 0) 60%),
+                radial-gradient(820px 440px at 6% 110%, rgba(16, 185, 129, 0.42), rgba(16, 185, 129, 0) 62%),
+                linear-gradient(140deg, #011f18 0%, #053f30 46%, #032622 100%);
+        }
+        /* — স্ক্রলবার → এমারাল্ড — */
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #10b981, #065f46);
+            border: 2px solid #edf3ee;
+        }
+        /* — ফর্ম ইনপুট/সিলেক্ট/টেক্সটএরিয়া: সাদা ঘর, গাঢ় লেখা — */
+        #app input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+        #app select, #app textarea,
+        #modal-root input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+        #modal-root select, #modal-root textarea {
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+        #app input::placeholder, #app textarea::placeholder,
+        #modal-root input::placeholder, #modal-root textarea::placeholder {
+            color: #94a3b8;
+        }
+        /* — ডিপ-কালার বাটন (এমারাল্ড/টিল) → গভীর এমারাল্ড/টিল গ্রেডিয়েন্ট + গ্লো — */
+        #app button.bg-emerald-50, #app button.bg-emerald-100,
+        #modal-root button.bg-emerald-50, #modal-root button.bg-emerald-100,
+        #app button.bg-white.text-emerald-700, #modal-root button.bg-white.text-emerald-700 {
+            background-color: #059669;
+            background-image: linear-gradient(135deg, #34d399 0%, #059669 48%, #065f46 100%);
+            box-shadow: 0 8px 18px -8px rgba(5, 150, 105, 0.65);
+        }
+        #app button.bg-emerald-50:hover, #app button.bg-emerald-100:hover,
+        #modal-root button.bg-emerald-50:hover, #modal-root button.bg-emerald-100:hover,
+        #app button.bg-white.text-emerald-700:hover, #modal-root button.bg-white.text-emerald-700:hover {
+            background-image: linear-gradient(135deg, #10b981 0%, #047857 48%, #064e3b 100%);
+        }
+        #app button.bg-teal-50, #app button.bg-teal-100,
+        #modal-root button.bg-teal-50, #modal-root button.bg-teal-100,
+        #app button.bg-white.text-teal-800, #modal-root button.bg-white.text-teal-800,
+        #app button.bg-white.text-teal-700, #modal-root button.bg-white.text-teal-700 {
+            background-color: #0d9488;
+            background-image: linear-gradient(135deg, #2dd4bf 0%, #0d9488 55%, #115e59 100%);
+            box-shadow: 0 8px 18px -8px rgba(13, 148, 136, 0.6);
+        }
+        #app button.bg-teal-50:hover, #app button.bg-teal-100:hover,
+        #modal-root button.bg-teal-50:hover, #modal-root button.bg-teal-100:hover,
+        #app button.bg-white.text-teal-800:hover, #modal-root button.bg-white.text-teal-800:hover,
+        #app button.bg-white.text-teal-700:hover, #modal-root button.bg-white.text-teal-700:hover {
+            background-image: linear-gradient(135deg, #14b8a6 0%, #0f766e 55%, #134e4a 100%);
+        }
+        /* — ফ্যাকাশে স্লেট বাটন → গাঢ় নেভি-স্লেট গ্রেডিয়েন্ট — */
+        #app button.bg-slate-100, #app button.bg-slate-200,
+        #app button.bg-stone-100, #app button.bg-stone-200,
+        #modal-root button.bg-slate-100, #modal-root button.bg-slate-200,
+        #modal-root button.bg-stone-100, #modal-root button.bg-stone-200 {
+            background-color: #334155;
+            background-image: linear-gradient(135deg, #64748b 0%, #334155 55%, #0f172a 100%);
+            box-shadow: 0 8px 18px -8px rgba(51, 65, 85, 0.55);
+        }
+        #app button.bg-slate-100:hover, #app button.bg-slate-200:hover,
+        #app button.bg-stone-100:hover, #app button.bg-stone-200:hover,
+        #modal-root button.bg-slate-100:hover, #modal-root button.bg-slate-200:hover,
+        #modal-root button.bg-stone-100:hover, #modal-root button.bg-stone-200:hover {
+            background-image: linear-gradient(135deg, #475569 0%, #1e293b 55%, #020617 100%);
+        }
+        #app button.bg-emerald-600, #modal-root button.bg-emerald-600 { box-shadow: 0 8px 18px -8px rgba(5, 150, 105, 0.6); }
+        #app button.bg-emerald-500, #modal-root button.bg-emerald-500 { box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.65); }
+        #app button.bg-teal-600, #modal-root button.bg-teal-600 { box-shadow: 0 8px 18px -8px rgba(13, 148, 136, 0.6); }
+        #app button.bg-slate-900, #modal-root button.bg-slate-900 { box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.55); }
+        /* — অ্যাপ্রুভ ব্যানারের গ্লো → এমারাল্ড — */
+        @keyframes approvalGlow {
+            0%, 100% { box-shadow: 0 16px 38px -12px rgba(5, 150, 105, 0.55); }
+            50% { box-shadow: 0 22px 54px -10px rgba(5, 150, 105, 0.85); }
+        }
+        /* — পেন্ডিং নোটিফিকেশনের গ্লো → আগের উষ্ণ অ্যাম্বার-বাদামি — */
+        @keyframes pendingGlow {
+            0%, 100% { box-shadow: 0 18px 44px -12px rgba(120, 53, 15, 0.45); }
+            50% { box-shadow: 0 26px 60px -10px rgba(120, 53, 15, 0.7); }
+        }
+        .decoration-emerald-400 { text-decoration-color: #34d399; }
+        /* =====================================================================
+           সেটআপ/লগইন স্ক্রিনের মূল কার্ড — মিন্ট-আইভরি ফিক্স: ডার্ক অরেঞ্জ
+           লেয়ারের !important নিয়মগুলোর বিপরীতে এই কার্ডটিকে আবার সাদা
+           করা হলো — কার্ড সাদা, শ্যাম্পেন-গোল্ড কিনারা, লেখা গাঢ় স্লেট,
+           আর প্রাইমারি (সাবমিট) বাটন গভীর এমারাল্ড গ্রেডিয়েন্টে।
+           ===================================================================== */
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl {
+            background-color: #ffffff !important;
+            border-color: rgba(201, 162, 39, 0.35) !important;
+            color: #1e293b;
+        }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .text-slate-900 { color: #0f172a !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .text-slate-800 { color: #1e293b !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .text-slate-700 { color: #334155 !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .text-slate-600 { color: #475569 !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .text-slate-500 { color: #64748b !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .text-slate-400 { color: #94a3b8 !important; }
+        /* — কার্ডের ভেতরের হালকা সারফেস → হালকা স্লেট স্তর — */
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .bg-slate-100 { background-color: #f1f5f9 !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .bg-slate-50 { background-color: #f8fafc !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .bg-white:not(button) { background-color: #ffffff !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .border-slate-200 { border-color: #e2e8f0 !important; }
+        /* — রেজিস্ট্রেশনের অ্যাম্বার তথ্য-বাক্স → হালকা অ্যাম্বার টিন্ট — */
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .bg-amber-50 { background-color: #fffbeb !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .border-amber-200 { border-color: #fde68a !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .text-amber-800 { color: #92400e !important; }
+        /* — কার্ডের ইনপুট: স্লেট বর্ডার, ফোকাসে এমারাল্ড বর্ডার — */
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl input { border-color: #e2e8f0 !important; }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl input:focus { border-color: #10b981 !important; }
+        /* — লোডিং কার্ডের স্পিনার → এমারাল্ড — */
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .border-t-emerald-600 { border-top-color: #059669 !important; }
+        /* — প্রাইমারি বাটন (সেটআপ/লগইন/রেজিস্ট্রেশনের সাবমিট + ছবি-বাছাই) → গভীর এমারাল্ড — */
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl button[type="submit"],
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl .bg-emerald-600 {
+            background-color: #059669 !important;
+            background-image: linear-gradient(135deg, #34d399 0%, #059669 48%, #065f46 100%) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 10px 22px -10px rgba(5, 150, 105, 0.65) !important;
+        }
+        .auth-premium-bg .bg-white.rounded-3xl.shadow-2xl button[type="submit"]:hover {
+            background-image: linear-gradient(135deg, #10b981 0%, #047857 48%, #064e3b 100%) !important;
+        }
     </style>
 </head>
 <body class="bg-stone-100 text-slate-800 min-h-screen antialiased selection:bg-gold-200 selection:text-emerald-950">
